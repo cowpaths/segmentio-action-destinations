@@ -93,7 +93,7 @@ export const destination: BrowserDestinationDefinition<Settings, FS> = {
     recordCrossDomainIFrames: {
       label: 'Capture cross-domain iFrames',
       description:
-        'Lets Fullstory record this page when it runs inside a cross-domain iFrame. Fullstory must also run in the parent page. Understand the [security implications](https://help.fullstory.com/hc/en-us/articles/360020622514-Can-Fullstory-capture-content-that-is-presented-in-iframes) and configure your Content Security Policy frame-ancestors directive before enabling.',
+        'Lets Fullstory record this page when it runs inside a cross-domain iFrame. Fullstory must also run in the parent page, so install Segment with the Fullstory destination in both the parent page and the iFrame. You can use the same source in both and leave this setting on: it only takes effect inside an iFrame. Understand the [security implications](https://help.fullstory.com/hc/en-us/articles/360020622514-Can-Fullstory-capture-content-that-is-presented-in-iframes) and configure your Content Security Policy frame-ancestors directive before enabling.',
       type: 'boolean',
       required: false,
       default: false
@@ -101,28 +101,15 @@ export const destination: BrowserDestinationDefinition<Settings, FS> = {
     startCaptureManually: {
       label: 'Start capture manually',
       description:
-        "When enabled, Fullstory loads but waits for a call to `FS('start')` before it begins capturing. Add a subscription to the Start Capture action, triggered by an event of your choice, to begin capture. See [Manually Delay Data Capture](https://developer.fullstory.com/browser/v2/auto-capture/capture-data/#manually-delay-data-capture).",
+        "When enabled, Fullstory loads but waits for a call to `FS('start')` before it begins capturing. Add a subscription to the Start Capture action, triggered by an event of your choice (for example, a `Consent Granted` track event), to begin capture. See [Manually Delay Data Capture](https://developer.fullstory.com/browser/v2/auto-capture/capture-data/#manually-delay-data-capture).",
       type: 'boolean',
       required: false,
       default: false
-    },
-    cookieDomain: {
-      label: 'Cookie Domain',
-      description:
-        'Overrides the domain the Fullstory cookie is valid for. By default the cookie is valid for all subdomains of your site; set this to limit it to a specific subdomain. See [Can the Fullstory cookie be associated with a specific subdomain?](https://help.fullstory.com/hc/en-us/articles/360020622874-Can-the-Fullstory-cookie-be-associated-with-a-specific-subdomain)',
-      type: 'string',
-      required: false
     },
     assetMapId: {
       label: 'Asset Map ID',
       description:
         'Sets the current asset map ID. Only needed if you upload assets to Fullstory. See [Asset Uploading for Web](https://help.fullstory.com/hc/en-us/articles/4404129191575-Asset-Uploading-for-Web).',
-      type: 'string',
-      required: false
-    },
-    sessionUid: {
-      label: 'Session UID (beta)',
-      description: 'Sets the session UID passed to the Fullstory init operation. This option is in beta.',
       type: 'string',
       required: false
     }

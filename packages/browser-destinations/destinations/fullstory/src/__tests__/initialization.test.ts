@@ -44,7 +44,7 @@ const example: Subscription[] = [
 
 let fullstory: typeof import('..').default
 let destination: typeof import('..').destination
-let FullStoryTypes: typeof import('../types')
+let FullstoryTypes: typeof import('../types')
 
 beforeEach(async () => {
   jest.restoreAllMocks()
@@ -54,7 +54,7 @@ beforeEach(async () => {
   const destinationModule = await import('..')
   fullstory = destinationModule.default
   destination = destinationModule.destination
-  FullStoryTypes = await import('../types')
+  FullstoryTypes = await import('../types')
   // @ts-ignore
   delete window.FS
 })
@@ -103,7 +103,7 @@ describe('custom domain settings', () => {
   let initFullstorySpy: jest.SpyInstance
 
   beforeEach(() => {
-    initFullstorySpy = jest.spyOn(FullStoryTypes, 'initFullstory')
+    initFullstorySpy = jest.spyOn(FullstoryTypes, 'initFullstory')
   })
 
   test('initializes with custom host setting', async () => {
@@ -293,14 +293,7 @@ describe('custom domain settings', () => {
 
     const expectNoInitEnvValues = () => {
       const env = queuedInitEnv()
-      for (const key of [
-        'runInIframe',
-        'isOuterScript',
-        'captureOnStartup',
-        'cookieDomain',
-        'assetMapId',
-        'sessionUid'
-      ]) {
+      for (const key of ['runInIframe', 'isOuterScript', 'captureOnStartup', 'assetMapId']) {
         expect(env).not.toHaveProperty(key)
       }
     }
@@ -311,9 +304,7 @@ describe('custom domain settings', () => {
         subscriptions: example as unknown as JSONArray,
         recordCrossDomainIFrames: true,
         startCaptureManually: true,
-        cookieDomain: 'app.example.com',
-        assetMapId: 'asset-map-1',
-        sessionUid: 'session-uid-1'
+        assetMapId: 'asset-map-1'
       })
 
       await event.load(Context.system(), {} as Analytics)
@@ -323,9 +314,7 @@ describe('custom domain settings', () => {
           orgId: 'test-org-id',
           recordCrossDomainIFrames: true,
           startCaptureManually: true,
-          cookieDomain: 'app.example.com',
-          assetMapId: 'asset-map-1',
-          sessionUid: 'session-uid-1'
+          assetMapId: 'asset-map-1'
         })
       )
     })
@@ -337,9 +326,7 @@ describe('custom domain settings', () => {
         recordCrossDomainIFrames: true,
         recordOnlyThisIFrame: true,
         startCaptureManually: true,
-        cookieDomain: 'app.example.com',
-        assetMapId: 'asset-map-1',
-        sessionUid: 'session-uid-1'
+        assetMapId: 'asset-map-1'
       })
 
       await event.load(Context.system(), {} as Analytics)
@@ -350,9 +337,7 @@ describe('custom domain settings', () => {
           isOuterScript: true,
           // `startCaptureManually` is the inverse of the API's `captureOnStartup`
           captureOnStartup: false,
-          cookieDomain: 'app.example.com',
-          assetMapId: 'asset-map-1',
-          sessionUid: 'session-uid-1'
+          assetMapId: 'asset-map-1'
         })
       )
     })
@@ -364,9 +349,7 @@ describe('custom domain settings', () => {
         recordCrossDomainIFrames: false,
         recordOnlyThisIFrame: false,
         startCaptureManually: false,
-        cookieDomain: '',
-        assetMapId: '',
-        sessionUid: ''
+        assetMapId: ''
       })
 
       await event.load(Context.system(), {} as Analytics)
@@ -384,14 +367,7 @@ describe('custom domain settings', () => {
       await event.load(Context.system(), {} as Analytics)
 
       const options = initFullstorySpy.mock.calls[0][0]
-      for (const key of [
-        'recordCrossDomainIFrames',
-        'recordOnlyThisIFrame',
-        'startCaptureManually',
-        'cookieDomain',
-        'assetMapId',
-        'sessionUid'
-      ]) {
+      for (const key of ['recordCrossDomainIFrames', 'recordOnlyThisIFrame', 'startCaptureManually', 'assetMapId']) {
         expect(options).not.toHaveProperty(key)
       }
       expectNoInitEnvValues()
